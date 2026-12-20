@@ -1,0 +1,644 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{lmodern}
+\fi
+\usepackage[margin=1.1in]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,
+  urlcolor=blue!60!black]{hyperref}
+
+\numberwithin{equation}{section}
+\emergencystretch=2em
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+
+\title[Log-concavity of commuting triples]%
+  {Log-concavity and the Bessenrodt--Ono inequality for commuting triples in symmetric groups}
+
+\author{Metehan Turan}
+\address{Department of Mathematical Engineering, Y{\i}ld{\i}z Technical
+  University, Istanbul, Turkey}
+\email{metehan.turan@yildiz.edu.tr}
+
+\date{\today}
+
+\subjclass[2020]{Primary 05A20, 11P82; Secondary 05A16, 20B30}
+\keywords{Commuting permutations, log-concavity, Bessenrodt--Ono inequality,
+  saddle point method, exact integer arithmetic}
+
+\begin{document}
+
+\begin{abstract}
+Let $N_3(n)$ denote the number of ordered triples of pairwise commuting
+permutations in $S_n$, divided by $n!$. Numerical work of Abdesselam,
+Heim and Neuhauser led to the conjecture that $N_3(n)$ is log-concave
+for $n \ge 22$. We prove this conjecture and show that strict log-concavity holds precisely at the
+positive integers other than $1,3,\dots,21$. We also prove that
+$N_3(a)N_3(b)>N_3(a+b)$ for all integers $a,b\ge 2$ apart from the seven
+exceptional pairs found numerically by Abdesselam, Heim and Neuhauser.
+We write a weighted second difference of three consecutive
+coefficients as a single integral over the circle through the exact saddle
+point. The logarithm of the generating function has positive
+coefficients, so the integrand can be bounded term by term, and no
+asymptotic expansion is used. This gives log-concavity for $n\ge 10^5$
+without computer assistance. The remaining cases are verified by exact
+integer arithmetic.
+\end{abstract}
+
+\maketitle
+
+%======================================================================
+\section{Introduction}
+%======================================================================
+
+For $\ell\ge 1$ let $C_{\ell,n}$ be the set of ordered $\ell$-tuples of
+pairwise commuting permutations in the symmetric group $S_n$, and define
+$N_\ell(n)=|C_{\ell,n}|/n!$. We have $N_1(n)=1$ and $N_2(n)=p(n)$, where $p$
+is the partition function. Bryan and Fulman~\cite{BF} proved that
+\begin{equation}\label{eq:product}
+  F(q):=\sum_{n\ge 0}N_3(n)q^n
+  =\prod_{m\ge 1}(1-q^m)^{-\sigma(m)},\qquad \sigma(m)=\sum_{d\mid m}d .
+\end{equation}
+We write $N(n)=N_3(n)$ throughout. The first values are
+$1,1,4,8,21,39,92,170,360,667$ (OEIS A061256). Taking logarithms
+in~\eqref{eq:product} and expanding $-\log(1-q^m)=\sum_{j\ge1}q^{mj}/j$
+gives
+\begin{equation}\label{eq:exp}
+ F(q)=\exp\Bigl(\sum_{k\ge1}\frac{c(k)}{k}\,q^k\Bigr),
+ \qquad c(k)=\sum_{d\mid k}d\,\sigma(d).
+\end{equation}
+Comparing coefficients in $qF'(q)=F(q)\sum_{k\ge1}c(k)q^k$ gives the
+recurrence
+\begin{equation}\label{eq:rec}
+ nN(n)=\sum_{k=1}^n c(k)N(n-k)\qquad(n\ge1),\qquad N(0)=1.
+\end{equation}
+
+A positive sequence $\alpha(n)$ is \emph{log-concave at $n$} if
+$\alpha(n)^2\ge\alpha(n-1)\alpha(n+1)$. Nicolas~\cite{Ni} proved that
+$p(n)$ is log-concave for $n\ge 26$; see also DeSalvo and
+Pak~\cite{DP}. Bessenrodt and Ono~\cite{BO} proved that
+$p(a)p(b)>p(a+b)$ for integers $a,b\ge 2$ with $a+b\ge 10$. For plane
+partitions, Ono, Pujahari and Rolen~\cite{OPR} proved log-concavity for
+$n\ge 12$.
+
+Abdesselam, Heim and Neuhauser~\cite{AHN1} found that for $n\le 10^5$
+the sequence $N(n)$ is log-concave exactly at the even $n$ and at the
+$n\ge 22$. That $N(n)$ is log-concave for all $n\ge 22$ is stated as a
+conjecture in~\cite{BFH}. Abdesselam, Heim and Neuhauser also found that
+among the pairs $2\le a\le b\le 1000$ exactly seven satisfy
+$N(a)N(b)<N(a+b)$~\cite{AHN2}.
+Bringmann, Franke and Heim~\cite{BFH} proved that $N_\ell(n)$ is
+log-concave for all sufficiently large $n$, for every fixed $\ell$.
+Their proof does not give an explicit threshold, and they ask for
+effective versions of their results in~\cite[Section~6]{BFH}.
+
+We prove this conjecture.
+
+\begin{theorem}\label{thm:lc}
+\begin{enumerate}
+\item[(i)] $N(n)^2 > N(n-1)N(n+1)$ for every $n \ge 22$ and for every even
+  $n \ge 2$.
+\item[(ii)] $N(n)^2 < N(n-1)N(n+1)$ for $n \in \{1, 3, 5, \dots, 21\}$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:lc} and an argument of Heim and Neuhauser~\cite{HN}
+give the following classification.
+
+\begin{theorem}\label{thm:bo}
+Let $a,b\ge 2$ be integers with $a\le b$. Then $N(a)N(b)>N(a+b)$
+unless $(a,b)$ is one of
+\[
+  (2,2),\ (2,3),\ (2,4),\ (2,5),\ (3,3),\ (3,4),\ (3,5).
+\]
+For these seven pairs the reverse strict inequality holds.
+\end{theorem}
+
+The restriction $a,b\ge 2$ is necessary. Since the product in
+\eqref{eq:product} contains $(1-q)^{-1}$ and the remaining factors have
+nonnegative coefficients, $N(b)\le N(b+1)$. Also $N(1)=1$.
+
+The analytic part of the proof is the following explicit statement.
+Since $\sigma(d)\le d^2$ and $k$ has at most $k$ divisors, we have
+$c(k)\le k^4$, so the series $\sum_{k\ge1}c(k)e^{-k\beta}$ converges
+for $\beta>0$. It is a continuous and strictly decreasing function of
+$\beta$, it tends to $\infty$ as $\beta\to0^+$ and to $0$ as
+$\beta\to\infty$. Hence for every integer $n\ge1$ there is a unique
+$\beta_n>0$ with
+\begin{equation}\label{eq:saddle}
+ \sum_{k\ge1}c(k)e^{-k\beta_n}=n .
+\end{equation}
+This is the saddle point equation for $F(e^{-\beta})e^{n\beta}$.
+
+\begin{theorem}\label{thm:explicit}
+For every integer $n \ge 10^5$,
+\begin{equation}\label{eq:crit}
+  2N(n) > e^{-\beta_n} N(n+1) + e^{\beta_n} N(n-1).
+\end{equation}
+In particular, by the inequality of the arithmetic and geometric means,
+$N(n)^2 > N(n-1)N(n+1)$ for all $n \ge 10^5$.
+\end{theorem}
+
+The proof of Theorem~\ref{thm:explicit} uses no computer. The range
+$n<10^5$ of Theorem~\ref{thm:lc} is covered by exact integer arithmetic
+(Section~\ref{sec:proofs}).
+
+\subsection*{Method}
+The margin $N(n)^2/(N(n-1)N(n+1))-1$ is small: it is about
+$0.52\,n^{-4/3}$ at $n=10^4$ and at $n=10^5$. A proof that estimates the
+three coefficients separately, as in~\cite{DP,OPR}, needs each of them
+with a smaller relative error, and hence several terms of an asymptotic
+expansion with explicit error bounds. Instead we write the left side
+minus the right side of~\eqref{eq:crit} as a positive factor times one
+integral over the circle $|q|=e^{-\beta_n}$ (Lemma~\ref{lem:identity})
+and show that this integral is positive. This way of proving
+log-concavity goes back to Odlyzko and Richmond~\cite{OR}, who used the
+weight $t^2$ in place of $2(1-\cos t)$. Because $\beta_n$ is the exact
+saddle point, the function $\psi$ in the integrand is,
+by~\eqref{eq:exp}, the exponential of a series $\sum_k w_k(e^{-ikt}-1+ikt)$ with positive
+coefficients $w_k=c(k)e^{-k\beta_n}/k$ and no linear term in $t$. The
+Taylor inequalities for $\cos$ and $\sin$ can therefore be applied term
+by term, for all real $t$, and the result involves only the three real
+sums $\sum_k c(k)k^{j-1}e^{-k\beta_n}$, $j=2,3,4$. For these, crude
+bounds of the correct order are enough; they follow from
+$\sum_k c(k)e^{-k\beta}/k\le\zeta(2)\zeta(3)\beta^{-2}$ and
+$c(k)\ge k^2$.
+
+%======================================================================
+\section{Proof of Theorem \ref{thm:bo} from Theorem \ref{thm:lc}}\label{sec:bo}
+%======================================================================
+
+Table~\ref{tab:values} lists $N(n)$ for $n\le40$, computed
+from~\eqref{eq:rec}. The argument below is a variant of the proof
+of~\cite[Theorem~1]{HN}.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{rr@{\qquad}rr@{\qquad}rr@{\qquad}rr}
+\toprule
+$n$ & $N(n)$ & $n$ & $N(n)$ & $n$ & $N(n)$ & $n$ & $N(n)$ \\
+\midrule
+0 & 1 & 11 & 2393 & 22 & 1156062 & 33 & 234829969 \\
+1 & 1 & 12 & 4541 & 23 & 1920992 & 34 & 370345918 \\
+2 & 4 & 13 & 8100 & 24 & 3189144 & 35 & 581258657 \\
+3 & 8 & 14 & 14824 & 25 & 5238848 & 36 & 909531523 \\
+4 & 21 & 15 & 26071 & 26 & 8589850 & 37 & 1417055567 \\
+5 & 39 & 16 & 46422 & 27 & 13963467 & 38 & 2201226370 \\
+6 & 92 & 17 & 80314 & 28 & 22641585 & 39 & 3405971022 \\
+7 & 170 & 18 & 139978 & 29 & 36447544 & 40 & 5254820379 \\
+8 & 360 & 19 & 238641 & 30 & 58507590 & & \\
+9 & 667 & 20 & 408201 & 31 & 93334008 & & \\
+10 & 1316 & 21 & 686799 & 32 & 148449417 & & \\
+\bottomrule
+\end{tabular}
+\caption{The values $N(n) = N_3(n)$ for $0 \le n \le 40$.}
+\label{tab:values}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bo}, assuming Theorem~\ref{thm:lc}]
+Put $r_k=N(k)/N(k-1)$ and $R=r_{22}=1156062/686799<17/10$. By
+Theorem~\ref{thm:lc} we have $r_{k+1}<r_k$ for $k\ge22$. Hence
+$r_k\le R$ for $k\ge 22$, and
+\begin{equation}\label{eq:growth}
+ N(b+t)=N(b)\prod_{j=1}^{t}r_{b+j}\le R^t N(b)\qquad(b\ge21,\ t\ge0).
+\end{equation}
+The values in Table~\ref{tab:values} give
+\begin{equation}\label{eq:small}
+ N(a)>(17/10)^a>R^a\qquad(2\le a\le21).
+\end{equation}
+They also show that among the $190$ pairs $2\le a\le b\le20$ the
+inequality $N(a)N(b)>N(a+b)$ fails exactly for the seven pairs of the
+statement, and that $N(a)N(b)<N(a+b)$ for these.
+
+Now let $2\le a\le b$ and $b\ge21$. If $a\le21$,
+then~\eqref{eq:growth} and~\eqref{eq:small} give
+$N(a+b)\le R^aN(b)<N(a)N(b)$. If $a\ge22$, then, since the ratios
+$r_k$ are decreasing for $k\ge22$,
+\[
+ \frac{N(a+b)}{N(b)}=\prod_{j=1}^a r_{b+j}\le\prod_{j=1}^a r_{21+j}
+ =\frac{N(a+21)}{N(21)}\le\frac{R^{21}N(a)}{N(21)}<N(a).
+\]
+The last two steps use~\eqref{eq:growth} with $(b,t)=(a,21)$
+and~\eqref{eq:small} with $a=21$.
+\end{proof}
+
+%======================================================================
+\section{The criterion and the exact saddle point}\label{sec:crit}
+%======================================================================
+
+Put $a(k)=c(k)/k$. Writing $d=d_2d_3$ and $\sigma(d)=\sum_{d_3\mid d}d_3$
+in the definition of $c(k)$, we get
+\begin{equation}\label{eq:ak}
+ c(k)=\sum_{d_1d_2d_3=k}d_2d_3^2,\qquad
+ a(k)=\sum_{d_1d_2d_3=k}\frac{d_3}{d_1}\ \ge\ k ,
+\end{equation}
+where the sums are over ordered triples of positive integers and the
+inequality comes from the term $d_1=d_2=1$. Also $a(k)\le k^3$, since $c(k)\le k^4$. For
+$\re\tau>0$ and integers $j\ge0$ define
+\begin{equation}\label{eq:Phi}
+  \Phi(\tau)=\sum_{k \ge 1} a(k) e^{-k\tau},\qquad
+  \Phi_j(\beta)=\sum_{k\ge1}a(k)k^je^{-k\beta}\quad(\beta>0).
+\end{equation}
+The series converge absolutely, $\Phi$ is holomorphic, and
+$F(e^{-\tau})=\exp\Phi(\tau)$ by~\eqref{eq:exp}. All terms of
+$\Phi_j(\beta)$ are positive, and $\Phi_0=\Phi$ on $(0,\infty)$. The
+saddle point equation~\eqref{eq:saddle} reads
+\begin{equation}\label{eq:saddle2}
+ \Phi_1(\beta_n)=n .
+\end{equation}
+
+\begin{lemma}\label{lem:identity}
+Let $n \ge 1$ be an integer and $\beta > 0$. Put
+\[
+  \psi(t) = \frac{F(e^{-\beta - it})}{F(e^{-\beta})}\, e^{int}
+  \quad (t \in \R), \qquad
+  \D = \int_{-\pi}^{\pi} (1 - \cos t)\, \re \psi(t)\, dt.
+\]
+Then
+\[
+  2N(n) - e^{-\beta} N(n+1) - e^{\beta} N(n-1) = \frac{e^{n\beta} F(e^{-\beta})}{\pi}\, \D.
+\]
+\end{lemma}
+
+\begin{proof}
+Cauchy's coefficient formula on $|q|=e^{-\beta}$ gives
+\[
+ e^{-j\beta}N(n+j)=\frac{e^{n\beta}F(e^{-\beta})}{2\pi}
+ \int_{-\pi}^{\pi}\psi(t)e^{ijt}\,dt
+ \qquad(j=-1,0,1).
+\]
+Combining the three identities and using
+$2-e^{it}-e^{-it}=2(1-\cos t)$ gives the claim with $\psi$ in place of
+$\re\psi$. Since $F$ has real coefficients, $\psi(-t)=\overline{\psi(t)}$
+and the imaginary part of the integral vanishes.
+\end{proof}
+
+From now on we fix $\beta>0$ and put $n=\Phi_1(\beta)$, a positive real
+number, in the definitions of $\psi$ and $\D$. The integrality of $n$ is
+needed only in Lemma~\ref{lem:identity}. We write
+\begin{equation}\label{eq:L}
+ A=\Phi_2(\beta),\qquad
+ L(t)=\Phi(\beta+it)-\Phi(\beta)+int
+ =\sum_{k\ge1}a(k)e^{-k\beta}\bigl(e^{-ikt}-1+ikt\bigr),
+\end{equation}
+so that $\psi(t)=e^{L(t)}$. The second expression for $L$
+uses $n=\sum_{k}a(k)ke^{-k\beta}$.
+
+\begin{lemma}\label{lem:point}
+For all real $t$,
+\[
+ -\frac{A t^2}{2}\ \le\ \re L(t)\ \le\ -\frac{At^2}{2}+\frac{\Phi_4(\beta)t^4}{24},
+ \qquad
+ |\im L(t)|\le\frac{\Phi_3(\beta)|t|^3}{6}.
+\]
+Moreover $\Phi_3(\beta)^2\le A\,\Phi_4(\beta)$.
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:L},
+\[
+ \re L(t)=-\sum_{k\ge1}a(k)e^{-k\beta}(1-\cos kt),\qquad
+ \im L(t)=\sum_{k\ge1}a(k)e^{-k\beta}(kt-\sin kt).
+\]
+Since $a(k)e^{-k\beta}>0$, the three bounds follow term by term from
+the inequalities
+$\frac{x^2}{2}-\frac{x^4}{24}\le1-\cos x\le\frac{x^2}{2}$ and
+$|x-\sin x|\le\frac{|x|^3}{6}$, valid for all real $x$. The last
+assertion is the Cauchy--Schwarz inequality for the weights
+$a(k)e^{-k\beta}$ and the functions $k$ and $k^2$.
+\end{proof}
+
+%======================================================================
+\section{Elementary bounds}\label{sec:bounds}
+%======================================================================
+
+Let $Z=\zeta(2)\zeta(3)=1.97730\ldots$. We use $Z<1.9774$ and the
+inequality
+\begin{equation}\label{eq:sinh}
+ y\le\sinh y\le\frac{y}{1-y^2/6}\qquad(0\le y<\sqrt6),
+\end{equation}
+which follows from $\sinh y=y\sum_{m\ge0}y^{2m}/(2m+1)!$ and
+$(2m+1)!\ge6^m$. We also use, for $\re\tau>0$,
+\begin{equation}\label{eq:S1}
+ \sum_{d\ge1}de^{-d\tau}=\frac{e^{-\tau}}{(1-e^{-\tau})^2}
+ =\frac{1}{4\sinh^2(\tau/2)} .
+\end{equation}
+
+\begin{lemma}\label{lem:size}
+For all $\beta>0$ and all integers $j\ge1$,
+\begin{equation}\label{eq:upper}
+ \Phi(\beta)\le\frac{Z}{\beta^2},\qquad
+ \Phi_j(\beta)\le\frac{(j+2)^{j+2}}{4e^{j}}\cdot\frac{Z}{\beta^{j+2}} .
+\end{equation}
+In particular
+\begin{equation}\label{eq:upper124}
+ \Phi_1(\beta)\le\frac{27Z}{4e\,\beta^3}<\frac{4.9103}{\beta^3},\qquad
+ \Phi_2(\beta)\le\frac{64Z}{e^2\beta^4}<\frac{17.13}{\beta^4},\qquad
+ \Phi_4(\beta)\le\frac{11664\,Z}{e^4\beta^6}<\frac{422.5}{\beta^6}.
+\end{equation}
+Moreover,
+\begin{equation}\label{eq:lower}
+ \Phi_2(\beta)\ \ge\ \frac{5.99}{\beta^4}\qquad\text{if }0<\beta\le\frac1{27}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By~\eqref{eq:ak}, \eqref{eq:S1} and $\sinh y\ge y$,
+\[
+ \Phi(\beta)=\sum_{d_1,d_2\ge1}\frac1{d_1}\sum_{d_3\ge1}d_3e^{-d_3d_1d_2\beta}
+ \le\sum_{d_1,d_2\ge1}\frac{1}{d_1(d_1d_2\beta)^2}
+ =\frac{\zeta(3)\zeta(2)}{\beta^2}.
+\]
+Let $j\ge1$. For $\mu>0$ the function $x\mapsto x^je^{-\mu x}$ on
+$[0,\infty)$ has maximum $(j/(e\mu))^j$. With $\mu=j\beta/(j+2)$ and the
+first bound in~\eqref{eq:upper},
+\[
+ \Phi_j(\beta)=\sum_{k\ge1}a(k)\,k^je^{-\mu k}\,e^{-2k\beta/(j+2)}
+ \le\Bigl(\frac{j+2}{e\beta}\Bigr)^{j}\Phi\Bigl(\frac{2\beta}{j+2}\Bigr)
+ \le\Bigl(\frac{j+2}{e\beta}\Bigr)^{j}\frac{(j+2)^2Z}{4\beta^2}.
+\]
+This proves~\eqref{eq:upper}. The numerical forms
+in~\eqref{eq:upper124} use $27/(4e)<2.4832$, $64/e^2<8.6615$,
+$11664/e^4<213.64$ and $Z<1.9774$.
+
+For~\eqref{eq:lower} we use $a(k)\ge k$ and
+$\sum_{k\ge1}k^3r^k=r(1+4r+r^2)(1-r)^{-4}$. With $r=e^{-\beta}$ we have
+$(1-r)^4=16r^2\sinh^4(\beta/2)$ and $1+4r+r^2=r(2\cosh\beta+4)$, so
+\[
+ \Phi_2(\beta)\ge\sum_{k\ge1}k^3e^{-k\beta}
+ =\frac{2\cosh\beta+4}{16\sinh^4(\beta/2)}\ge\frac{3}{8\sinh^4(\beta/2)}.
+\]
+Let $\beta\le1/27$ and $y=\beta/2\le1/54$. Then
+$y^2/6\le1/17496$, and~\eqref{eq:sinh} gives
+$\sinh^4(\beta/2)\le(\beta^4/16)(1-1/17496)^{-4}$. Hence
+$\Phi_2(\beta)\ge6(1-1/17496)^4\beta^{-4}\ge6(1-4/17496)\beta^{-4}
+>5.99\,\beta^{-4}$.
+\end{proof}
+
+\begin{lemma}\label{lem:minor}
+For all real $t$ we have $|\psi(t)|\le e^{-W(t)}$, where
+\[
+ W(t)=\frac{\sin^2(t/2)}{4s^2\bigl(s^2+\sin^2(t/2)\bigr)},
+ \qquad s=\sinh(\beta/2).
+\]
+The function $W$ is even and nondecreasing on $[0,\pi]$. If
+$0<\beta\le1/27$, then $W(\beta/4)\ge1/(18\beta^2)$.
+\end{lemma}
+
+\begin{proof}
+We have $\log|\psi(t)|=\re L(t)$. By $a(k)\ge k$, $1-\cos kt\ge0$
+and~\eqref{eq:S1} with $\tau=\beta+it$,
+\[
+ \re L(t)\le-\sum_{k\ge1}ke^{-k\beta}(1-\cos kt)
+ =-\frac{1}{4\sinh^2(\beta/2)}+\re\frac{1}{4\sinh^2(\tau/2)} .
+\]
+Now $\re(z^{-2})\le|z|^{-2}$ and
+$|\sinh(x+iy)|^2=\sinh^2x+\sin^2y$ for real $x,y$. Hence
+\[
+ \re L(t)\le-\frac1{4s^2}+\frac{1}{4\bigl(s^2+\sin^2(t/2)\bigr)}=-W(t).
+\]
+$W$ is a nondecreasing function of $\sin^2(t/2)$, and $\sin^2(t/2)$ is
+nondecreasing on $[0,\pi]$.
+
+Let $\beta\le1/27$ and $u_0=\sin^2(\beta/8)$. From
+$\sin x\ge x(1-x^2/6)\ge0$ for $0\le x\le1$ and
+$(1-x^2/6)^2\ge1-x^2/3$ we get $u_0\ge0.999\,\beta^2/64$. From~\eqref{eq:sinh}, as in the proof of
+Lemma~\ref{lem:size}, $s^2\le(\beta^2/4)(1-1/17496)^{-2}\le1.001\,\beta^2/4$.
+The quantity $u_0/(s^2+u_0)$ increases with $u_0$ and
+decreases with $s^2$. Therefore
+\[
+ W(\beta/4)=\frac{1}{4s^2}\cdot\frac{u_0}{s^2+u_0}
+ \ge\frac{1}{1.001\,\beta^2}\cdot\frac{0.999}{16\cdot1.001+0.999}
+ >\frac{1}{17.1\,\beta^2}>\frac{1}{18\beta^2}.\qedhere
+\]
+\end{proof}
+
+%======================================================================
+\section{Proof of Theorem \ref{thm:explicit}}\label{sec:final}
+%======================================================================
+
+\begin{lemma}\label{lem:D}
+Let $\beta>0$, $n=\Phi_1(\beta)$, $A=\Phi_2(\beta)$ and $0<t_0\le\pi$.
+Suppose that
+\[
+ \kappa:=\frac{\Phi_4(\beta)\,t_0^2}{12A}<1 .
+\]
+Then, with $G=\sqrt{2\pi}\,/(2A^{3/2})$,
+\begin{equation}\label{eq:D}
+ \D\ \ge\ G\Bigl(1-\frac{1}{4A}-2\sqrt2\,e^{-At_0^2/4}
+ -\frac{35}{24}\cdot\frac{\Phi_4(\beta)}{A^2}\,(1-\kappa)^{-9/2}\Bigr)
+ -4\pi e^{-W(t_0)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{The range $t_0\le|t|\le\pi$.} By Lemma~\ref{lem:minor},
+$|(1-\cos t)\re\psi(t)|\le2e^{-W(t_0)}$ on this range. Its measure is
+less than $2\pi$, so its contribution to $\D$ is at least
+$-4\pi e^{-W(t_0)}$.
+
+\emph{The range $|t|\le t_0$.} Since $\cos y\ge1-y^2/2$ for real $y$,
+\[
+ \re\psi=e^{\re L}\cos(\im L)\ \ge\ e^{\re L}-\tfrac12e^{\re L}(\im L)^2 .
+\]
+By Lemma~\ref{lem:point}, $e^{\re L(t)}\ge e^{-At^2/2}$, and for
+$|t|\le t_0$
+\[
+ \re L(t)\le-\frac{At^2}{2}\Bigl(1-\frac{\Phi_4(\beta)t^2}{12A}\Bigr)
+ \le-\frac{(1-\kappa)At^2}{2},\qquad
+ (\im L(t))^2\le\frac{\Phi_3(\beta)^2t^6}{36}\le\frac{A\,\Phi_4(\beta)\,t^6}{36}.
+\]
+We multiply by $1-\cos t$, use $0\le 1-\cos t\le t^2/2$ in the second
+term, and integrate:
+\begin{equation}\label{eq:inner}
+ \int_{-t_0}^{t_0}(1-\cos t)\re\psi(t)\,dt\ \ge\
+ \int_{-t_0}^{t_0}(1-\cos t)e^{-At^2/2}\,dt
+ -\frac{A\Phi_4(\beta)}{144}\int_{\R}t^8e^{-(1-\kappa)At^2/2}\,dt .
+\end{equation}
+We have
+$\int_\R t^{8}e^{-bt^2}dt=\Gamma(\tfrac92)b^{-9/2}=\tfrac{105\sqrt\pi}{16}b^{-9/2}$
+for $b>0$. With $b=(1-\kappa)A/2$ the last term of~\eqref{eq:inner}
+equals
+\[
+ \frac{A\Phi_4(\beta)}{144}\cdot\frac{105\sqrt\pi}{16}\cdot
+ \frac{2^{9/2}}{(1-\kappa)^{9/2}A^{9/2}}
+ =G\cdot\frac{35}{24}\cdot\frac{\Phi_4(\beta)}{A^2}(1-\kappa)^{-9/2}.
+\]
+For the first term of~\eqref{eq:inner} we integrate over $\R$ and
+subtract the tails. Since $1-\cos t\ge t^2/2-t^4/24$ for all real $t$,
+\[
+ \int_\R(1-\cos t)e^{-At^2/2}\,dt\ \ge\
+ \frac{\sqrt{2\pi}}{2A^{3/2}}-\frac{3\sqrt{2\pi}}{24A^{5/2}}
+ =G\Bigl(1-\frac1{4A}\Bigr).
+\]
+Since $e^{-At^2/2}\le e^{-At_0^2/4}e^{-At^2/4}$ for $|t|\ge t_0$,
+\[
+ \int_{|t|>t_0}(1-\cos t)e^{-At^2/2}\,dt
+ \le e^{-At_0^2/4}\int_\R\frac{t^2}{2}e^{-At^2/4}\,dt
+ =\frac{2\sqrt\pi}{A^{3/2}}e^{-At_0^2/4}=G\cdot2\sqrt2\,e^{-At_0^2/4}.
+\]
+Adding the two ranges gives~\eqref{eq:D}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:explicit}]
+Let $n\ge10^5$ be an integer and $\beta=\beta_n$.
+By~\eqref{eq:upper124} and~\eqref{eq:saddle2},
+\[
+ \Phi_1(1/27)<4.9103\cdot27^3<96\,650<n=\Phi_1(\beta).
+\]
+Since $\Phi_1$ is decreasing, $\beta<1/27$. We apply
+Lemma~\ref{lem:D} with $t_0=\beta/4$. By~\eqref{eq:upper124}
+and~\eqref{eq:lower},
+\[
+ \frac{5.99}{\beta^4}\le A\le\frac{17.13}{\beta^4},\qquad
+ \Phi_4(\beta)\le\frac{422.5}{\beta^6},\qquad x:=\beta^{-2}>729 .
+\]
+We bound the terms of~\eqref{eq:D}.
+\begin{itemize}
+\item $\kappa\le\dfrac{422.5}{16\cdot12\cdot5.99}<0.368$, and
+ $(1-\kappa)^{-9/2}<0.632^{-9/2}<7.9$.
+\item $\dfrac{35}{24}\cdot\dfrac{\Phi_4(\beta)}{A^2}(1-\kappa)^{-9/2}
+ \le\dfrac{35}{24}\cdot\dfrac{422.5}{5.99^2}\cdot7.9\,\beta^2
+ <135.7\,\beta^2<\dfrac{135.7}{729}<0.187$.
+\item $\dfrac1{4A}\le\dfrac{\beta^4}{23.96}<10^{-7}$.
+\item $\dfrac{At_0^2}{4}\ge\dfrac{5.99}{64\beta^2}>68$, so
+ $2\sqrt2\,e^{-At_0^2/4}<3e^{-68}<10^{-29}$.
+\item By Lemma~\ref{lem:minor}, $W(t_0)\ge x/18$. The function
+ $x^3e^{-x/18}$ is decreasing for $x\ge54$. Hence
+ \[
+  \frac{4\pi e^{-W(t_0)}}{G}=4\sqrt{2\pi}\,A^{3/2}e^{-W(t_0)}
+  \le4\sqrt{2\pi}\cdot17.13^{3/2}\,x^3e^{-x/18}
+  <711\cdot729^3e^{-40.5}<10^{-6}.
+ \]
+\end{itemize}
+By~\eqref{eq:D},
+$\D\ge G\,(1-0.187-10^{-7}-10^{-29}-10^{-6})>0.81\,G>0$.
+Lemma~\ref{lem:identity} now gives~\eqref{eq:crit}.
+\end{proof}
+
+\begin{remark}\label{rem:threshold}
+The proof uses $n\ge10^5$ only through $\beta_n<1/27$, which holds for
+$n\ge96\,650$. The constants are not sharp.
+\end{remark}
+
+%======================================================================
+\section{Proof of Theorem \ref{thm:lc}}\label{sec:proofs}
+%======================================================================
+
+For $n\ge10^5$, Theorem~\ref{thm:explicit} gives
+$N(n)^2>N(n-1)N(n+1)$.
+
+For $n<10^5$ we use a computation. The program \texttt{n3\_exact.c}
+(C, GMP~6.3.0~\cite{GMP}) computes $c(k)$ by a sieve and
+$N(0),\dots,N(M+1)$ from~\eqref{eq:rec} in exact integer arithmetic,
+checks that every division by $n$ is exact, and compares the integers
+$N(n)^2$ and $N(n-1)N(n+1)$ for $1\le n\le M$. We ran it with
+$M=2\cdot10^5$ (about $18$ minutes on one core; $N(2\cdot10^5)$ has
+$11647$ binary digits). The difference $N(n)^2-N(n-1)N(n+1)$ is negative
+for $n=1,3,5,\dots,21$ and positive for every other $n\le2\cdot10^5$.
+Only $n<10^5$ is needed. This proves Theorem~\ref{thm:lc}, and
+Theorem~\ref{thm:bo} follows by Section~\ref{sec:bo}. The values in
+Table~\ref{tab:values} and the finite checks in Section~\ref{sec:bo}
+were obtained from the same recurrence by a separate short script. The
+programs are available from the author.
+
+%======================================================================
+\section*{Acknowledgements}
+
+The author used Claude (Anthropic) for assistance with literature
+searches, numerical computations and computer scripts, and ChatGPT
+(OpenAI) for language editing.
+The author takes responsibility for the content of the paper.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{AHN1}
+A.~Abdesselam, B.~Heim and M.~Neuhauser,
+\emph{On a mod $3$ property of $\ell$-tuples of pairwise commuting permutations},
+Ramanujan J. 66 (2025), no.~1, Paper No.~1.
+\doi{10.1007/s11139-024-00967-7}.
+
+\bibitem{AHN2}
+A.~Abdesselam, B.~Heim and M.~Neuhauser,
+\emph{Bessenrodt--Ono inequalities for $\ell$-tuples of pairwise commuting
+permutations},
+Ann. Comb. 30 (2026), no.~2, 553--573.
+\doi{10.1007/s00026-025-00767-w}.
+
+\bibitem{BO}
+C.~Bessenrodt and K.~Ono,
+\emph{Maximal multiplicative properties of partitions},
+Ann. Comb. 20 (2016), no.~1, 59--64.
+\doi{10.1007/s00026-015-0289-2}.
+
+\bibitem{BFH}
+K.~Bringmann, J.~Franke and B.~Heim,
+\emph{Asymptotics of commuting $\ell$-tuples in symmetric groups and
+log-concavity},
+Res. Number Theory 10 (2024), no.~4, Paper No.~83.
+\doi{10.1007/s40993-024-00562-1}.
+
+\bibitem{BF}
+J.~Bryan and J.~Fulman,
+\emph{Orbifold Euler characteristics and the number of commuting $m$-tuples in
+the symmetric groups},
+Ann. Comb. 2 (1998), no.~1, 1--6.
+\doi{10.1007/BF01626025}.
+
+\bibitem{DP}
+S.~DeSalvo and I.~Pak,
+\emph{Log-concavity of the partition function},
+Ramanujan J. 38 (2015), no.~1, 61--73.
+\doi{10.1007/s11139-014-9599-y}.
+
+\bibitem{GMP}
+T.~Granlund and the GMP development team,
+\emph{GNU MP: The GNU Multiple Precision Arithmetic Library}, version 6.3.0,
+\url{https://gmplib.org/}.
+
+\bibitem{HN}
+B.~Heim and M.~Neuhauser,
+\emph{Sequences with inequalities},
+J. Math. Sci. (N.Y.) (2026), published online.
+\doi{10.1007/s10958-026-08551-8}. Preprint: arXiv:2408.00319v2.
+
+\bibitem{Ni}
+J.-L.~Nicolas,
+\emph{Sur les entiers $N$ pour lesquels il y a beaucoup de groupes ab\'eliens
+d'ordre $N$},
+Ann. Inst. Fourier (Grenoble) 28 (1978), no.~4, 1--16.
+\doi{10.5802/aif.714}.
+
+\bibitem{OR}
+A.~M.~Odlyzko and L.~B.~Richmond,
+\emph{On the unimodality of high convolutions of discrete distributions},
+Ann. Probab. 13 (1985), no.~1, 299--306.
+\doi{10.1214/aop/1176993082}.
+
+\bibitem{OPR}
+K.~Ono, S.~Pujahari and L.~Rolen,
+\emph{Tur\'an inequalities for the plane partition function},
+Adv. Math. 409 (2022), Paper No.~108692.
+\doi{10.1016/j.aim.2022.108692}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,35 @@
+not strictly log-concave at n=1 (cmp=-1)
+not strictly log-concave at n=3 (cmp=-1)
+not strictly log-concave at n=5 (cmp=-1)
+not strictly log-concave at n=7 (cmp=-1)
+not strictly log-concave at n=9 (cmp=-1)
+not strictly log-concave at n=11 (cmp=-1)
+not strictly log-concave at n=13 (cmp=-1)
+not strictly log-concave at n=15 (cmp=-1)
+not strictly log-concave at n=17 (cmp=-1)
+not strictly log-concave at n=19 (cmp=-1)
+not strictly log-concave at n=21 (cmp=-1)
+n=100 bits(N)=65 margin*n^(4/3)=0.473233
+n=1000 bits(N)=327 margin*n^(4/3)=0.509120
+n=10000 bits(N)=1562 margin*n^(4/3)=0.520360
+n=20000 bits(N)=2491 margin*n^(4/3)=0.521984
+n=30000 bits(N)=3270 margin*n^(4/3)=0.522731
+n=40000 bits(N)=3966 margin*n^(4/3)=0.523188
+n=50000 bits(N)=4606 margin*n^(4/3)=0.523507
+n=60000 bits(N)=5204 margin*n^(4/3)=0.523747
+n=70000 bits(N)=5770 margin*n^(4/3)=0.523937
+n=80000 bits(N)=6310 margin*n^(4/3)=0.524091
+n=90000 bits(N)=6827 margin*n^(4/3)=0.524221
+n=100000 bits(N)=7326 margin*n^(4/3)=0.524332
+n=110000 bits(N)=7808 margin*n^(4/3)=0.524429
+n=120000 bits(N)=8277 margin*n^(4/3)=0.524513
+n=130000 bits(N)=8732 margin*n^(4/3)=0.524589
+n=140000 bits(N)=9176 margin*n^(4/3)=0.524657
+n=150000 bits(N)=9609 margin*n^(4/3)=0.524718
+n=160000 bits(N)=10033 margin*n^(4/3)=0.524774
+n=170000 bits(N)=10448 margin*n^(4/3)=0.524826
+n=180000 bits(N)=10855 margin*n^(4/3)=0.524873
+n=190000 bits(N)=11254 margin*n^(4/3)=0.524917
+n=200000 bits(N)=11647 margin*n^(4/3)=0.524958
+DONE M=200000: strict log-concavity fails at 11 values of n in [1,200000], last failure n=21
+N(10)=1316 N(20)=408201 N(100)=21731017795591366685
